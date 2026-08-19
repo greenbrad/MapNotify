@@ -147,6 +147,8 @@ namespace MapNotify
                 Settings.BoxForBricked.Value = Checkbox("Border on bricked maps in inventory", Settings.BoxForBricked);
                 Settings.BoxForMapWarnings.Value = Checkbox("Border on Map Mod Warnings in inventory and Stash", Settings.BoxForMapWarnings);
                 Settings.BoxForMapBadWarnings.Value = Checkbox("Border on Bad Map Mods in inventory and Stash", Settings.BoxForMapBadWarnings);
+                Settings.ShowInventorySearch.Value = Checkbox("Show Search Box when Inventory is Open", Settings.ShowInventorySearch);
+                ImGui.SameLine(); HelpMarker("Adds a search box above your inventory.\nMaps in your inventory and the visible stash tab whose name or mods contain the text get a highlight border.\nPress Enter to save the text as a filter - saved filters stack, persist, and can be removed one by one or with Clear All.\nThe matching mods are shown above each matching map in your inventory.");
                 SelectFile();
                 ImGui.Text($"Bad Mod Warnings File: {Settings.BadModWarningsLoader.Value}");
                // ImGui.SameLine(); HelpMarker("Add ';true' after a line in the config files to mark it as a bricked mod.");
@@ -155,6 +157,8 @@ namespace MapNotify
 
             if (ImGui.TreeNodeEx("Map Tooltip Settings", ImGuiTreeNodeFlags.CollapsingHeader))
             {
+                Settings.TooltipScale.Value = IntSlider("Tooltip Text Size %", Settings.TooltipScale);
+                ImGui.SameLine(); HelpMarker("Scales the whole map tooltip card, 100 = normal size.");
                 Settings.ShowMapName.Value = Checkbox("Show Map Name", Settings.ShowMapName);
                 Settings.ShowCompletion.Value = Checkbox("Show Completion Status", Settings.ShowCompletion);
                 if (Settings.ShowCompletion) Settings.ShowMapName.Value = true;
@@ -220,8 +224,7 @@ namespace MapNotify
                 Settings.Bricked = ColorButton("Bricked Map", Settings.Bricked);
                 Settings.MapBorderWarnings = ColorButton("Show MapWarningBorder", Settings.MapBorderWarnings);
                 Settings.MapBorderBad = ColorButton("Show BadMapBorder", Settings.MapBorderBad);
-                Settings.MapQuantSetting.Value = IntSlider("##MapQuantSetting", Settings.MapQuantSetting);
-                Settings.MapPackSetting.Value = IntSlider("##MapPackSetting", Settings.MapPackSetting);
+                Settings.SearchHighlight = ColorButton("Search Match Highlight", Settings.SearchHighlight);
                 Settings.BorderThicknessMap.Value = IntSlider("Border Thickness for maps##BorderThickness Maps", Settings.BorderThicknessMap);
             }
             
@@ -263,16 +266,8 @@ namespace MapNotify
                     
                     if (comp)
                     {
-                        ImGui.Text($"Bonus ({ingameState.ServerData.BonusCompletedAreas.Count}): ");
-                        foreach (var map in ingameState.ServerData.BonusCompletedAreas)
-                        {
-                            ImGui.TextColored(new nuVector4(0.5F, 0.5F, 1.2F, 1F), $"{map.Name}");
-                        }
-                        ImGui.Text($"Completion ({ingameState.ServerData.CompletedAreas.Count}): ");
-                        foreach (var map in ingameState.ServerData.CompletedAreas)
-                        {
-                            ImGui.TextColored(new nuVector4(0.5F, 0.5F, 1.2F, 1F), $"{map.Name}");
-                        }
+                        // ServerData.BonusCompletedAreas and CompletedAreas no longer exist in ExileCore
+                        ImGui.Text("Completion tracking is not available in this version of ExileCore");
                     }
                     DebugHover();
                     ImGui.Text("Last Hovered item's mods:");

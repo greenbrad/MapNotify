@@ -1,5 +1,6 @@
 ﻿using ExileCore.Shared.Interfaces;
 using ExileCore.Shared.Nodes;
+using System.Collections.Generic;
 using Vector4 = System.Numerics.Vector4;
 
 namespace MapNotify
@@ -17,6 +18,8 @@ namespace MapNotify
 
         public float AtlasX { get; set; }
         public float AtlasY { get; set; }
+        public float SearchBoxX { get; set; }
+        public float SearchBoxY { get; set; }
 
         public ToggleNode Enable { get; set; } = new(true);
         public RangeNode<int> InventoryCacheInterval { get; set; } = new(50, 1, 2000);
@@ -52,6 +55,9 @@ namespace MapNotify
         public ToggleNode BoxForBricked { get; set; } = new(true);
         public ToggleNode BoxForMapWarnings { get; set; } = new(true);
         public ToggleNode BoxForMapBadWarnings { get; set; } = new(true);
+        public ToggleNode ShowInventorySearch { get; set; } = new(true);
+        public List<string> SavedSearchFilters { get; set; } = new();
+        public RangeNode<int> TooltipScale { get; set; } = new(150, 70, 200);
 
         public ListNode BadModWarningsLoader { get; set; } = new();
         public Vector4 ElderGuardian { get; set; } = new(0.32f, 0.55f, 0.78f, 1f);
@@ -79,6 +85,7 @@ namespace MapNotify
         public Vector4 MapBorderWarnings { get; set; } = new(0f, 1f, 0f, 1f);
 
         public Vector4 MapBorderBad { get; set; } = new(1f, 0f, 0f, 1f);
+        public Vector4 SearchHighlight { get; set; } = new(1f, 0.85f, 0f, 1f);
         public RangeNode<int> BorderThicknessMap { get; set; } = new(2, 1, 6);
     }
 }
